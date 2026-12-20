@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import PwaInstallPrompt from "@/components/PwaInstallPrompt";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -60,6 +61,7 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased">
+        <PwaInstallPrompt />
         <main className="min-h-dvh pb-safe">{children}</main>
       </body>
     </html>

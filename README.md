@@ -14,6 +14,7 @@ Aplikasi Point of Sale (POS) untuk bengkel motor dengan fitur lengkap pencatatan
 - **📊 Laporan** - Laporan harian, mingguan, bulanan dengan ringkasan pendapatan
 - **🚗 Riwayat** - Lihat semua kendaraan dan riwayat transaksi per plat
 - **💳 Tagihan** - List transaksi belum lunas untuk pembayaran cepat
+- **📲 Instal PWA** - Pasang aplikasi dari ponsel ke layar utama
 - **🌙 Dark/Light Mode** - Tema gelap dan terang
 
 ## 🛠 Tech Stack
