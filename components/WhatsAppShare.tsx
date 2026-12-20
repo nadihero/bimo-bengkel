@@ -1,13 +1,18 @@
-'use client';
+"use client";
 
-import { formatCurrency, formatDate } from '@/lib/utils';
+import { formatCurrency, formatDate } from "@/lib/utils";
 
 interface Props {
   plateNumber: string;
   customerName: string;
   customerPhone?: string | null;
   transactionDate: string;
-  items: { description: string; quantity: number; unit_price: number; total_price: number }[];
+  items: {
+    description: string;
+    quantity: number;
+    unit_price: number;
+    total_price: number;
+  }[];
   total: number;
   totalPaid: number;
   remaining: number;
@@ -21,38 +26,45 @@ export default function WhatsAppShare({
   items,
   total,
   totalPaid,
-  remaining
+  remaining,
 }: Props) {
   const handleShare = () => {
     const itemsText = items
-      .map(item => `• (${item.quantity}x) ${item.description} = ${formatCurrency(Number(item.total_price))}`)
-      .join('\n');
+      .map((item, idx) => {
+        const unitInfo =
+          item.quantity > 1
+            ? `${item.quantity} x ${formatCurrency(Number(item.unit_price))} = `
+            : `${item.quantity} x `;
+        return `${idx + 1}. ${item.description}\n   ${unitInfo}*${formatCurrency(Number(item.total_price))}*`;
+      })
+      .join("\n\n");
 
-    const message = `*🔧 GIBRAN MOTOR*
+    const statusLine =
+      remaining > 0
+        ? `Dibayar : ${formatCurrency(totalPaid)}\n*Sisa      : ${formatCurrency(remaining)}*`
+        : `Dibayar : ${formatCurrency(totalPaid)}\nStatus   : *LUNAS*`;
+
+    const message = `*GIBRAN MOTOR*
 _Injeksi & Service_
+────────────────
+Nama    : *${plateNumber}*
+Tanggal : ${formatDate(transactionDate)}
 
-📅 ${formatDate(transactionDate)}
-🚗 ${plateNumber}
-
-
-*📋 Rincian Servis:*
+*RINCIAN SERVIS*
 ${itemsText}
+────────────────
+Total     : *${formatCurrency(total)}*
+${statusLine}
 
-━━━━━━━━━━━━━━━
-💰 *Total:* ${formatCurrency(total)}
-📥 *Dibayar:* ${formatCurrency(totalPaid)}
-${remaining > 0 ? `⚠️ *Sisa:* ${formatCurrency(remaining)}` : '✅ *LUNAS*'}
-━━━━━━━━━━━━━━━
-
-Terima kasih atas kepercayaan Anda! 🙏`;
+_Terima kasih atas kepercayaan Anda._`;
 
     const encodedMessage = encodeURIComponent(message);
-    const phone = customerPhone?.replace(/\D/g, '') || '';
+    const phone = customerPhone?.replace(/\D/g, "") || "";
     const waUrl = phone
-      ? `https://wa.me/${phone.startsWith('0') ? '62' + phone.slice(1) : phone}?text=${encodedMessage}`
+      ? `https://wa.me/${phone.startsWith("0") ? "62" + phone.slice(1) : phone}?text=${encodedMessage}`
       : `https://wa.me/?text=${encodedMessage}`;
 
-    window.open(waUrl, '_blank');
+    window.open(waUrl, "_blank");
   };
 
   return (

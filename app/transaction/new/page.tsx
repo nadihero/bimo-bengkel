@@ -262,50 +262,52 @@ function NewTransactionContent() {
               )}
             </div>
 
-            <TransactionItemsEditor items={items} onChange={setItems} />
+            <div className="space-y-4 md:col-start-2">
+              <TransactionItemsEditor items={items} onChange={setItems} />
 
-            {items.length > 0 && (
-              <>
-                <div className="bg-white rounded-2xl border border-gray-100 p-4">
-                  <input
-                    type="text"
-                    placeholder="Catatan (opsional)"
-                    value={notes}
-                    onChange={(e) => setNotes(e.target.value)}
-                    className="w-full px-3 py-2 rounded-lg border-2 border-gray-200 text-sm focus:outline-none focus:border-gray-400"
-                  />
-                </div>
-
-                {/* Total & Save Button */}
-                <div className="bg-white rounded-2xl border border-gray-100 p-4 space-y-3">
-                  <div className="flex justify-between items-center">
-                    <span className="text-gray-500">Total</span>
-                    <span className="text-2xl font-bold text-[#FF6600]">
-                      {formatCurrency(total)}
-                    </span>
+              {items.length > 0 && (
+                <>
+                  <div className="bg-white rounded-2xl border border-gray-100 p-4">
+                    <input
+                      type="text"
+                      placeholder="Catatan (opsional)"
+                      value={notes}
+                      onChange={(e) => setNotes(e.target.value)}
+                      className="w-full px-3 py-2 rounded-lg border-2 border-gray-200 text-sm focus:outline-none focus:border-gray-400"
+                    />
                   </div>
-                  <button
-                    type="submit"
-                    disabled={items.length === 0 || loading}
-                    className="w-full bg-[#FF6600] text-white py-3 rounded-xl font-medium text-lg disabled:opacity-50 flex items-center justify-center gap-2 hover:opacity-90"
-                  >
-                    {loading ? (
-                      <svg className="w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24">
-                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
-                      </svg>
-                    ) : (
-                      <>
-                        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+
+                  {/* Total & Save Button */}
+                  <div className="bg-white rounded-2xl border border-gray-100 p-4 space-y-3">
+                    <div className="flex justify-between items-center">
+                      <span className="text-gray-500">Total</span>
+                      <span className="text-2xl font-bold text-[#FF6600]">
+                        {formatCurrency(total)}
+                      </span>
+                    </div>
+                    <button
+                      type="submit"
+                      disabled={items.length === 0 || loading}
+                      className="w-full bg-[#FF6600] text-white py-3 rounded-xl font-medium text-lg disabled:opacity-50 flex items-center justify-center gap-2 hover:opacity-90"
+                    >
+                      {loading ? (
+                        <svg className="w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24">
+                          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                          <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
                         </svg>
-                        Simpan
-                      </>
-                    )}
-                  </button>
-                </div>
-              </>
-            )}
+                      ) : (
+                        <>
+                          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
+                          </svg>
+                          Simpan
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </>
+              )}
+            </div>
           </form>
 
           {items.length === 0 && (
