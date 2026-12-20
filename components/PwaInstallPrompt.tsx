@@ -8,6 +8,12 @@ type InstallPromptEvent = Event & {
   userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>;
 };
 
+declare global {
+  interface Window {
+    __g2PwaInstallPrompt?: InstallPromptEvent | null;
+  }
+}
+
 type NavigatorWithStandalone = Navigator & {
   standalone?: boolean;
 };
@@ -42,34 +48,46 @@ function subscribeToPageShow(callback: () => void) {
   return () => window.removeEventListener('pageshow', callback);
 }
 
+function getInstallPrompt(): InstallPromptEvent | null {
+  if (typeof window === 'undefined') return null;
+  return window.__g2PwaInstallPrompt ?? null;
+}
+
+function subscribeToInstallPrompt(callback: () => void) {
+  window.addEventListener('g2-pwa-install-prompt', callback);
+  return () => window.removeEventListener('g2-pwa-install-prompt', callback);
+}
+
+function clearInstallPrompt() {
+  window.__g2PwaInstallPrompt = null;
+  window.dispatchEvent(new Event('g2-pwa-install-prompt'));
+}
+
 export default function PwaInstallPrompt() {
   const platform = useSyncExternalStore(
     subscribeToPageShow,
     getInstallPlatform,
     () => null,
   );
+  const installPrompt = useSyncExternalStore(
+    subscribeToInstallPrompt,
+    getInstallPrompt,
+    () => null,
+  );
   const [isDismissed, setIsDismissed] = useState(false);
   const [wasInstalled, setWasInstalled] = useState(false);
-  const [installPrompt, setInstallPrompt] = useState<InstallPromptEvent | null>(null);
   const [showInstructions, setShowInstructions] = useState(false);
   const isOpen = platform !== null && !isDismissed && !wasInstalled;
 
   useEffect(() => {
-    const handleBeforeInstallPrompt = (event: Event) => {
-      event.preventDefault();
-      setInstallPrompt(event as InstallPromptEvent);
-    };
-
     const handleAppInstalled = () => {
       setWasInstalled(true);
-      setInstallPrompt(null);
+      clearInstallPrompt();
     };
 
-    window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
     window.addEventListener('appinstalled', handleAppInstalled);
 
     return () => {
-      window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
       window.removeEventListener('appinstalled', handleAppInstalled);
     };
   }, []);
@@ -93,10 +111,11 @@ export default function PwaInstallPrompt() {
     try {
       await installPrompt.prompt();
       await installPrompt.userChoice;
-      setInstallPrompt(null);
+      clearInstallPrompt();
       dismiss();
     } catch (error) {
       console.error('Failed to show PWA install prompt:', error);
+      clearInstallPrompt();
       setShowInstructions(true);
     }
   };

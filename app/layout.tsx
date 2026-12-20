@@ -45,6 +45,12 @@ export default function RootLayout({
                   document.documentElement.classList.remove('light');
                 }
               })();
+
+              window.addEventListener('beforeinstallprompt', function(event) {
+                event.preventDefault();
+                window.__g2PwaInstallPrompt = event;
+                window.dispatchEvent(new Event('g2-pwa-install-prompt'));
+              });
               
               // Register Service Worker
               if ('serviceWorker' in navigator) {
