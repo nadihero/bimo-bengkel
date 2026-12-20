@@ -1,11 +1,14 @@
-const CACHE_NAME = 'gibran-motor-v1';
+const CACHE_NAME = 'gibran-motor-v2';
 const urlsToCache = [
   '/',
   '/history',
   '/penjualan',
   '/laporan',
   '/manifest.json',
-  '/gm.webp'
+  '/g2.webp',
+  '/icons/g2.ico',
+  '/icons/g2-192.png',
+  '/icons/g2-512.png'
 ];
 
 // Install event

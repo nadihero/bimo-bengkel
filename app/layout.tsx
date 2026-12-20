@@ -11,8 +11,8 @@ export const metadata: Metadata = {
     title: "Gibran Motor",
   },
   icons: {
-    icon: "/gm.webp",
-    apple: "/gm.webp",
+    icon: "/icons/g2.ico",
+    apple: "/icons/g2-192.png",
   },
 };
 
@@ -32,7 +32,7 @@ export default function RootLayout({
   return (
     <html lang="id" className="light" suppressHydrationWarning>
       <head>
-        <link rel="apple-touch-icon" href="/gm.webp" />
+        <link rel="apple-touch-icon" href="/icons/g2-192.png" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="default" />
         <script
@@ -60,9 +60,7 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased">
-        <main className="min-h-dvh pb-safe">
-          {children}
-        </main>
+        <main className="min-h-dvh pb-safe">{children}</main>
       </body>
     </html>
   );
