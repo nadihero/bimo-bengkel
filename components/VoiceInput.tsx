@@ -73,8 +73,8 @@ export default function VoiceInput({ onResult }: Props) {
       type="button"
       onClick={isListening ? stopListening : startListening}
       className={`w-12 h-12 rounded-full flex items-center justify-center transition-all ${isListening
-          ? 'bg-[#E10600] text-white'
-          : 'bg-gray-100 text-gray-600 hover:text-[#E10600] hover:bg-gray-200'
+          ? 'bg-[#FF6600] text-white'
+          : 'bg-gray-100 text-gray-600 hover:text-[#FF6600] hover:bg-gray-200'
         }`}
     >
       {isListening ? (

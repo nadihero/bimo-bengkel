@@ -154,19 +154,19 @@ function NewTransactionContent() {
   return (
     <div className="min-h-dvh bg-gray-50 flex flex-col">
       {/* Main Content */}
-      <main className="flex-1 overflow-y-auto px-4 pt-4 pb-24">
-        <div className="max-w-lg mx-auto">
+      <main className="flex-1 overflow-y-auto px-4 pt-4 pb-24 md:px-8">
+        <div className="max-w-lg md:max-w-6xl mx-auto">
           {/* Back button */}
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-gray-500 hover:text-[#E10600] transition-colors mb-4"
+            className="inline-flex items-center gap-2 text-gray-500 hover:text-[#FF6600] transition-colors mb-4"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
             </svg>
             <span className="text-sm font-medium">Kembali</span>
           </Link>
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-4 md:grid md:grid-cols-2 md:items-start md:gap-6 md:space-y-0">
             {/* Plate Number Input with Autocomplete */}
             <div className="bg-white rounded-2xl border border-gray-100 p-5">
               <label className="block text-xs text-gray-400 mb-2">Nomor Plat Kendaraan (Opsional)</label>
@@ -179,11 +179,11 @@ function NewTransactionContent() {
                     onChange={(e) => handlePlateChange(e.target.value)}
                     onFocus={handleInputFocus}
                     onBlur={handleInputBlur}
-                    className="w-full h-12 px-4 pr-10 rounded-full border-2 border-gray-200 bg-white text-gray-900 font-bold text-center focus:outline-none focus:border-[#E10600]"
+                    className="w-full h-12 px-4 pr-10 rounded-full border-2 border-gray-200 bg-white text-gray-900 font-bold text-center focus:outline-none focus:border-[#FF6600]"
                   />
                   {(searching || checkingPlate) && (
                     <div className="absolute right-4 top-1/2 -translate-y-1/2">
-                      <div className="w-5 h-5 border-2 border-gray-300 border-t-[#E10600] rounded-full animate-spin"></div>
+                      <div className="w-5 h-5 border-2 border-gray-300 border-t-[#FF6600] rounded-full animate-spin"></div>
                     </div>
                   )}
                   {vehicle && !searching && !checkingPlate && (
@@ -206,7 +206,7 @@ function NewTransactionContent() {
                         className="w-full px-4 py-3 text-left hover:bg-gray-50 flex items-center gap-3 border-b border-gray-100 last:border-b-0"
                       >
                         <div className={`w-10 h-10 rounded-full flex items-center justify-center text-white font-bold ${customer.match_type === 'plate' ? 'bg-blue-500' :
-                          customer.match_type === 'phone' ? 'bg-green-500' : 'bg-[#E10600]'
+                          customer.match_type === 'phone' ? 'bg-green-500' : 'bg-[#FF6600]'
                           }`}>
                           {customer.match_type === 'plate' ? (
                             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -280,14 +280,14 @@ function NewTransactionContent() {
                 <div className="bg-white rounded-2xl border border-gray-100 p-4 space-y-3">
                   <div className="flex justify-between items-center">
                     <span className="text-gray-500">Total</span>
-                    <span className="text-2xl font-bold text-[#E10600]">
+                    <span className="text-2xl font-bold text-[#FF6600]">
                       {formatCurrency(total)}
                     </span>
                   </div>
                   <button
                     type="submit"
                     disabled={items.length === 0 || loading}
-                    className="w-full bg-[#E10600] text-white py-3 rounded-xl font-medium text-lg disabled:opacity-50 flex items-center justify-center gap-2 hover:opacity-90"
+                    className="w-full bg-[#FF6600] text-white py-3 rounded-xl font-medium text-lg disabled:opacity-50 flex items-center justify-center gap-2 hover:opacity-90"
                   >
                     {loading ? (
                       <svg className="w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24">
@@ -331,7 +331,7 @@ export default function NewTransactionPage() {
   return (
     <Suspense fallback={
       <div className="min-h-dvh bg-gray-50 flex items-center justify-center">
-        <div className="w-8 h-8 border-2 border-[#E10600] border-t-transparent rounded-full animate-spin"></div>
+        <div className="w-8 h-8 border-2 border-[#FF6600] border-t-transparent rounded-full animate-spin"></div>
       </div>
     }>
       <NewTransactionContent />

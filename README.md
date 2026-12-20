@@ -121,7 +121,7 @@ gibran-motor/
 - **Industrial Flat Design** - No gradients, no shadows
 - **Mobile-first** - Optimized untuk smartphone
 - **Dark/Light Theme** - CSS variables untuk theming
-- **Accent Color**: `#E10600` (merah)
+- **Accent Color**: `#FF6600` (oranye)
 
 ## 🔧 Scripts
 

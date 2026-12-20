@@ -74,7 +74,7 @@ export default function HistoryPage() {
     if (loading) {
       return (
         <div className="text-center py-12">
-          <div className="w-8 h-8 border-2 border-[#E10600] border-t-transparent rounded-full animate-spin mx-auto"></div>
+          <div className="w-8 h-8 border-2 border-[#FF6600] border-t-transparent rounded-full animate-spin mx-auto"></div>
           <p className="text-gray-500 mt-4">Memuat data...</p>
         </div>
       );
@@ -100,7 +100,7 @@ export default function HistoryPage() {
     }
 
     return (
-      <div className="space-y-3">
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
         {transactions.map((tx) => (
           <Link
             key={tx.id}
@@ -109,7 +109,7 @@ export default function HistoryPage() {
           >
             <div className="flex items-start justify-between mb-3">
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-xl bg-[#E10600] flex items-center justify-center text-white">
+                <div className="w-10 h-10 rounded-xl bg-[#FF6600] flex items-center justify-center text-white">
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     {icon === 'service' ? (
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
@@ -152,7 +152,7 @@ export default function HistoryPage() {
               {tx.status !== 'paid' && (
                 <div className="text-right">
                   <p className="text-sm text-gray-400">Sisa</p>
-                  <p className="text-lg font-bold text-[#E10600]">{formatCurrency(tx.total - tx.total_paid)}</p>
+                  <p className="text-lg font-bold text-[#FF6600]">{formatCurrency(tx.total - tx.total_paid)}</p>
                 </div>
               )}
             </div>
@@ -165,14 +165,14 @@ export default function HistoryPage() {
   return (
     <div className="min-h-dvh bg-gray-50 flex flex-col">
       {/* Main Content */}
-      <main className="flex-1 overflow-y-auto px-4 pt-2 pb-32">
-        <div className="max-w-lg mx-auto">
+      <main className="flex-1 overflow-y-auto px-4 pt-2 pb-32 md:px-8">
+        <div className="max-w-lg md:max-w-6xl mx-auto">
           {/* Tabs */}
           <div className="flex gap-2 mb-4">
             <button
               onClick={() => setActiveTab('service')}
               className={`flex-1 py-3 rounded-xl font-medium text-sm transition-all flex items-center justify-center gap-2 ${activeTab === 'service'
-                ? 'bg-[#E10600] text-white'
+                ? 'bg-[#FF6600] text-white'
                 : 'bg-white border-2 border-gray-200 text-gray-600 hover:border-gray-300'
                 }`}
             >
@@ -184,7 +184,7 @@ export default function HistoryPage() {
             <button
               onClick={() => setActiveTab('sale')}
               className={`flex-1 py-3 rounded-xl font-medium text-sm transition-all flex items-center justify-center gap-2 ${activeTab === 'sale'
-                ? 'bg-[#E10600] text-white'
+                ? 'bg-[#FF6600] text-white'
                 : 'bg-white border-2 border-gray-200 text-gray-600 hover:border-gray-300'
                 }`}
             >
@@ -214,7 +214,7 @@ export default function HistoryPage() {
                 {serviceSearchQuery && (
                   <button
                     onClick={() => setServiceSearchQuery('')}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#E10600]"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#FF6600]"
                   >
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -245,7 +245,7 @@ export default function HistoryPage() {
                 {saleSearchQuery && (
                   <button
                     onClick={() => setSaleSearchQuery('')}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#E10600]"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-[#FF6600]"
                   >
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />

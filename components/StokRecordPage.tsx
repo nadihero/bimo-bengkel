@@ -107,8 +107,8 @@ export default function StokRecordPage({ initialItems }: StokRecordPageProps) {
   return (
     <div className="min-h-dvh bg-gray-50 flex flex-col">
       {/* Main Content */}
-      <main className="flex-1 overflow-y-auto px-4 pt-4 pb-28">
-        <div className="max-w-lg mx-auto">
+      <main className="flex-1 overflow-y-auto px-4 pt-4 pb-28 md:px-8">
+        <div className="max-w-lg md:max-w-6xl mx-auto">
           
           <div className="mb-6">
             <h1 className="text-2xl font-bold text-gray-900 mb-1">Catatan Stok</h1>
@@ -123,12 +123,12 @@ export default function StokRecordPage({ initialItems }: StokRecordPageProps) {
                   type="button"
                   onClick={isListening ? stopListening : startListening}
                   className={`absolute left-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full flex items-center justify-center transition-all ${
-                    isListening ? 'bg-red-100 text-[#E10600] animate-pulse' : 'text-gray-400 hover:text-[#E10600] hover:bg-red-50'
+                    isListening ? 'bg-orange-100 text-[#FF6600] animate-pulse' : 'text-gray-400 hover:text-[#FF6600] hover:bg-orange-50'
                   }`}
                   title={isListening ? "Berhenti mendengarkan" : "Gunakan suara"}
                 >
                   {isListening ? (
-                    <span className="w-2.5 h-2.5 bg-[#E10600] rounded-full"></span>
+                    <span className="w-2.5 h-2.5 bg-[#FF6600] rounded-full"></span>
                   ) : (
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
@@ -147,13 +147,13 @@ export default function StokRecordPage({ initialItems }: StokRecordPageProps) {
                 placeholder={isListening ? "Mendengarkan..." : "Oli Motul, Kampas..."}
                 value={newItemName}
                 onChange={(e) => setNewItemName(e.target.value)}
-                className="w-full h-12 pl-12 pr-4 rounded-full border-2 border-gray-200 bg-white text-sm focus:outline-none focus:border-[#E10600] transition-all"
+                className="w-full h-12 pl-12 pr-4 rounded-full border-2 border-gray-200 bg-white text-sm focus:outline-none focus:border-[#FF6600] transition-all"
               />
             </div>
             <button
               type="submit"
               disabled={!newItemName.trim()}
-              className="w-12 h-12 rounded-full bg-[#E10600] flex items-center justify-center text-white hover:bg-red-700 hover:scale-105 active:scale-95 transition-all shadow-lg shadow-red-500/30 disabled:opacity-50 disabled:hover:scale-100 disabled:shadow-none flex-shrink-0"
+              className="w-12 h-12 rounded-full bg-[#FF6600] flex items-center justify-center text-white hover:bg-orange-700 hover:scale-105 active:scale-95 transition-all shadow-lg shadow-orange-500/30 disabled:opacity-50 disabled:hover:scale-100 disabled:shadow-none flex-shrink-0"
             >
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 4v16m8-8H4" />
@@ -166,7 +166,7 @@ export default function StokRecordPage({ initialItems }: StokRecordPageProps) {
             <h2 className="text-sm font-bold text-gray-800 mb-3 px-1 flex items-center justify-between">
               <span>Perlu Dibeli ({activeItems.length})</span>
             </h2>
-            <div className="space-y-3">
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
               {activeItems.length === 0 ? (
                 <div className="text-center py-10">
                   <div className="w-16 h-16 mx-auto mb-3 rounded-2xl bg-gray-100 flex items-center justify-center">
@@ -187,7 +187,7 @@ export default function StokRecordPage({ initialItems }: StokRecordPageProps) {
                       >
                       </button>
                       <div className="flex-1 min-w-0">
-                        <p className="font-bold text-gray-900 text-lg truncate group-hover:text-[#E10600] transition-colors">{item.name}</p>
+                        <p className="font-bold text-gray-900 text-lg truncate group-hover:text-[#FF6600] transition-colors">{item.name}</p>
                         <p className="text-xs text-gray-400 mt-0.5">
                           Dicatat {new Date(item.created_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'short' })}
                         </p>
@@ -213,7 +213,7 @@ export default function StokRecordPage({ initialItems }: StokRecordPageProps) {
               <h2 className="text-sm font-bold text-gray-500 mb-3 px-1">
                 Sudah Dibeli ({boughtItems.length})
               </h2>
-              <div className="space-y-3 opacity-60">
+              <div className="grid grid-cols-1 gap-3 md:grid-cols-2 opacity-60">
                 {boughtItems.map(item => (
                   <div key={item.id} className="bg-gray-50 rounded-2xl border border-gray-200 p-4 flex items-center justify-between">
                     <div className="flex items-center gap-4 flex-1 min-w-0">

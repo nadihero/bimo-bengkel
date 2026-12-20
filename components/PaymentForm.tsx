@@ -76,13 +76,13 @@ export default function PaymentForm({ transactionId, remaining, onClose }: Props
   ].filter(q => q.value > 0);
 
   return (
-    <div className="fixed inset-x-4 bottom-4 z-50 max-w-lg mx-auto bg-white border border-gray-100 rounded-2xl p-5 shadow-lg">
+    <div className="fixed inset-x-4 bottom-4 z-50 max-h-[calc(100dvh-2rem)] overflow-y-auto max-w-lg mx-auto bg-white border border-gray-100 rounded-2xl p-5 shadow-lg md:inset-x-0 md:bottom-auto md:top-1/2 md:max-w-2xl md:-translate-y-1/2 md:p-8">
       <div className="flex justify-between items-center mb-5">
         <h3 className="text-xl font-bold text-gray-900">Tambah Pembayaran</h3>
         <button
           type="button"
           onClick={onClose}
-          className="w-10 h-10 flex items-center justify-center text-gray-400 hover:text-[#E10600] hover:bg-gray-50 rounded-xl transition-colors"
+          className="w-10 h-10 flex items-center justify-center text-gray-400 hover:text-[#FF6600] hover:bg-gray-50 rounded-xl transition-colors"
         >
           <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -94,7 +94,7 @@ export default function PaymentForm({ transactionId, remaining, onClose }: Props
         <div>
           <div className="flex justify-between items-center mb-3">
             <span className="text-sm text-gray-400">Sisa Tagihan</span>
-            <span className="text-lg font-bold text-[#E10600]">{formatCurrency(remaining)}</span>
+            <span className="text-lg font-bold text-[#FF6600]">{formatCurrency(remaining)}</span>
           </div>
           <div className="flex gap-2 mb-3 flex-wrap">
             {quickAmounts.map((q) => (
@@ -103,8 +103,8 @@ export default function PaymentForm({ transactionId, remaining, onClose }: Props
                 type="button"
                 onClick={() => setAmount(formatNumber(q.value))}
                 className={`px-4 py-2 text-sm rounded-xl font-medium transition-all ${parseFormattedNumber(amount) === q.value
-                  ? 'bg-[#E10600] text-white shadow-lg shadow-red-500/30'
-                  : 'bg-gray-100 text-gray-900 hover:bg-red-50 hover:text-[#E10600]'
+                  ? 'bg-[#FF6600] text-white shadow-lg shadow-orange-500/30'
+                  : 'bg-gray-100 text-gray-900 hover:bg-orange-50 hover:text-[#FF6600]'
                   }`}
               >
                 {q.label}
@@ -117,7 +117,7 @@ export default function PaymentForm({ transactionId, remaining, onClose }: Props
             value={amount}
             onChange={(e) => setAmount(formatNumber(e.target.value))}
             placeholder="Jumlah pembayaran"
-            className={`w-full px-4 py-4 text-2xl font-bold text-center rounded-2xl border-2 border-gray-200 bg-white text-gray-900 focus:outline-none focus:border-[#E10600] ${isOverLimit
+            className={`w-full px-4 py-4 text-2xl font-bold text-center rounded-2xl border-2 border-gray-200 bg-white text-gray-900 focus:outline-none focus:border-[#FF6600] ${isOverLimit
               ? 'border-red-500 focus:border-red-500'
               : ''
               }`}
@@ -136,8 +136,8 @@ export default function PaymentForm({ transactionId, remaining, onClose }: Props
                 type="button"
                 onClick={() => setMethod(m.value)}
                 className={`py-4 rounded-2xl font-medium transition-all flex flex-col items-center gap-2 ${method === m.value
-                  ? 'bg-[#E10600] text-white shadow-lg shadow-red-500/30 scale-105'
-                  : 'bg-gray-100 text-gray-900 hover:bg-red-50 hover:text-[#E10600]'
+                  ? 'bg-[#FF6600] text-white shadow-lg shadow-orange-500/30 scale-105'
+                  : 'bg-gray-100 text-gray-900 hover:bg-orange-50 hover:text-[#FF6600]'
                   }`}
               >
                 {m.icon}
@@ -152,13 +152,13 @@ export default function PaymentForm({ transactionId, remaining, onClose }: Props
           placeholder="Catatan (opsional)"
           value={notes}
           onChange={(e) => setNotes(e.target.value)}
-          className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 bg-white text-gray-900 focus:outline-none focus:border-[#E10600]"
+          className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 bg-white text-gray-900 focus:outline-none focus:border-[#FF6600]"
         />
 
         <button
           type="submit"
           disabled={isInvalid || loading}
-          className="w-full bg-[#E10600] text-white py-4 rounded-xl font-semibold text-lg hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center justify-center gap-2"
+          className="w-full bg-[#FF6600] text-white py-4 rounded-xl font-semibold text-lg hover:opacity-90 transition-opacity disabled:opacity-50 flex items-center justify-center gap-2"
         >
           {loading ? (
             <svg className="w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24">

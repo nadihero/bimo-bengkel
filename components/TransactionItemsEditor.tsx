@@ -99,7 +99,7 @@ export default function TransactionItemsEditor({ items, onChange }: Props) {
               type="button"
               onClick={handleManualAdd}
               disabled={!manualInput.trim()}
-              className="w-12 h-12 rounded-full bg-[#E10600] text-white text-xl disabled:opacity-50 flex items-center justify-center hover:opacity-90"
+              className="w-12 h-12 rounded-full bg-[#FF6600] text-white text-xl disabled:opacity-50 flex items-center justify-center hover:opacity-90"
             >
               +
             </button>
@@ -128,13 +128,13 @@ export default function TransactionItemsEditor({ items, onChange }: Props) {
                     </button>
                     <button
                       onClick={() => handleConfirmDelete(index)}
-                      className="w-20 h-full bg-[#E10600] text-white font-medium text-sm flex items-center justify-center"
+                      className="w-20 h-full bg-[#FF6600] text-white font-medium text-sm flex items-center justify-center"
                     >
                       Hapus
                     </button>
                   </div>
                 ) : (
-                  <div className="w-20 h-full bg-[#E10600] flex items-center justify-center text-white font-medium text-sm">
+                  <div className="w-20 h-full bg-[#FF6600] flex items-center justify-center text-white font-medium text-sm">
                     <span className="transform translate-x-4">Hapus</span>
                   </div>
                 )}
@@ -158,7 +158,7 @@ export default function TransactionItemsEditor({ items, onChange }: Props) {
                       <button
                         type="button"
                         onClick={() => handleUpdateItem(index, 'quantity', Math.max(1, item.quantity - 1))}
-                        className="w-8 h-8 text-gray-500 hover:text-[#E10600] text-lg font-bold"
+                        className="w-8 h-8 text-gray-500 hover:text-[#FF6600] text-lg font-bold"
                       >
                         -
                       </button>
@@ -172,7 +172,7 @@ export default function TransactionItemsEditor({ items, onChange }: Props) {
                       <button
                         type="button"
                         onClick={() => handleUpdateItem(index, 'quantity', item.quantity + 1)}
-                        className="w-8 h-8 text-gray-500 hover:text-[#E10600] text-lg font-bold"
+                        className="w-8 h-8 text-gray-500 hover:text-[#FF6600] text-lg font-bold"
                       >
                         +
                       </button>
@@ -187,7 +187,7 @@ export default function TransactionItemsEditor({ items, onChange }: Props) {
                         const newUnitPrice = Math.round(total / item.quantity);
                         handleUpdateItem(index, 'unit_price', newUnitPrice);
                       }}
-                      className="w-24 text-base text-right bg-transparent border-none outline-none text-[#E10600] font-bold"
+                      className="w-24 text-base text-right bg-transparent border-none outline-none text-[#FF6600] font-bold"
                     />
                   </div>
                 </div>

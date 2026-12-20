@@ -109,48 +109,49 @@ export default function TransactionDetailClient({ transaction }: Props) {
 
   return (
     <div className="min-h-dvh bg-gray-50 flex flex-col">
-      <main className="flex-1 overflow-y-auto px-4 pt-4 pb-24">
-        <div className="max-w-lg mx-auto space-y-4">
-          {/* Back + Info Card */}
-          <div className="flex items-center gap-3 mb-3">
-            <Link
-              href={
-                transaction.vehicle.plate_number.match(/^GM-[0-9]+$/)
-                  ? "/penjualan"
-                  : transaction.vehicle.plate_number.match(/^ID-[0-9]+$/)
-                    ? "/history"
-                    : "/"
-              }
-              className="flex items-center gap-2 text-gray-500 hover:text-[#E10600] transition-colors"
-            >
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-              </svg>
-              <span className="text-md font-medium">Kembali</span>
-            </Link>
-          </div>
-          <div className="bg-white rounded-2xl border border-gray-100 p-4">
-
-            <div className="flex items-start justify-between">
-              <div>
-                <h1 className="text-xl font-bold text-gray-900">{transaction.vehicle.plate_number}</h1>
-                <p className="text-sm text-gray-500">{transaction.vehicle.customer.name}</p>
-                {transaction.vehicle.brand && (
-                  <p className="text-xs text-gray-400 mt-1">
-                    {transaction.vehicle.brand} {transaction.vehicle.model}
-                  </p>
-                )}
-              </div>
-              <div className="flex items-center gap-2">
-                <Badge status={transaction.status} />
-                <button
-                  onClick={() => setShowDeleteConfirm(true)}
-                  className="w-10 h-10 rounded-full border-2 border-red-200 flex items-center justify-center hover:bg-red-50 text-red-500"
-                >
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                  </svg>
-                </button>
+      <main className="flex-1 overflow-y-auto px-4 pt-4 pb-24 md:px-8">
+        <div className="max-w-lg md:max-w-6xl mx-auto space-y-4 md:grid md:grid-cols-2 md:items-start md:gap-6 md:space-y-0">
+          <div className="space-y-4 md:col-span-2">
+            {/* Back + Info Card */}
+            <div className="flex items-center gap-3 mb-3">
+              <Link
+                href={
+                  transaction.vehicle.plate_number.match(/^GM-[0-9]+$/)
+                    ? "/penjualan"
+                    : transaction.vehicle.plate_number.match(/^ID-[0-9]+$/)
+                      ? "/history"
+                      : "/"
+                }
+                className="flex items-center gap-2 text-gray-500 hover:text-[#FF6600] transition-colors"
+              >
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                </svg>
+                <span className="text-md font-medium">Kembali</span>
+              </Link>
+            </div>
+            <div className="bg-white rounded-2xl border border-gray-100 p-4">
+              <div className="flex items-start justify-between">
+                <div>
+                  <h1 className="text-xl font-bold text-gray-900">{transaction.vehicle.plate_number}</h1>
+                  <p className="text-sm text-gray-500">{transaction.vehicle.customer.name}</p>
+                  {transaction.vehicle.brand && (
+                    <p className="text-xs text-gray-400 mt-1">
+                      {transaction.vehicle.brand} {transaction.vehicle.model}
+                    </p>
+                  )}
+                </div>
+                <div className="flex items-center gap-2">
+                  <Badge status={transaction.status} />
+                  <button
+                    onClick={() => setShowDeleteConfirm(true)}
+                    className="w-10 h-10 rounded-full border-2 border-red-200 flex items-center justify-center hover:bg-red-50 text-red-500"
+                  >
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                    </svg>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -173,14 +174,14 @@ export default function TransactionDetailClient({ transaction }: Props) {
                         value={editDesc}
                         onChange={(e) => setEditDesc(e.target.value)}
                         placeholder="Deskripsi"
-                        className="w-full px-3 py-2 rounded-lg border-2 border-[#E10600] bg-white text-gray-900 text-sm focus:outline-none focus:border-[#E10600]"
+                        className="w-full px-3 py-2 rounded-lg border-2 border-[#FF6600] bg-white text-gray-900 text-sm focus:outline-none focus:border-[#FF6600]"
                       />
                       <div className="flex gap-2 w-full overflow-hidden">
                         <div className="flex items-center shrink-0">
                           <button
                             type="button"
                             onClick={() => setEditQty(Math.max(1, parseInt(editQty) - 1).toString())}
-                            className="w-10 h-10 flex items-center justify-center rounded-l-lg border-2 border-r-0 border-[#E10600] bg-white text-[#E10600] text-lg font-bold hover:bg-red-50 active:bg-red-100"
+                            className="w-10 h-10 flex items-center justify-center rounded-l-lg border-2 border-r-0 border-[#FF6600] bg-white text-[#FF6600] text-lg font-bold hover:bg-orange-50 active:bg-orange-100"
                           >
                             −
                           </button>
@@ -189,12 +190,12 @@ export default function TransactionDetailClient({ transaction }: Props) {
                             value={editQty}
                             onChange={(e) => setEditQty(e.target.value)}
                             placeholder="Qty"
-                            className="w-12 h-10 px-1 text-center border-y-2 border-[#E10600] bg-white text-gray-900 text-sm focus:outline-none"
+                            className="w-12 h-10 px-1 text-center border-y-2 border-[#FF6600] bg-white text-gray-900 text-sm focus:outline-none"
                           />
                           <button
                             type="button"
                             onClick={() => setEditQty((parseInt(editQty) + 1).toString())}
-                            className="w-10 h-10 flex items-center justify-center rounded-r-lg border-2 border-l-0 border-[#E10600] bg-white text-[#E10600] text-lg font-bold hover:bg-red-50 active:bg-red-100"
+                            className="w-10 h-10 flex items-center justify-center rounded-r-lg border-2 border-l-0 border-[#FF6600] bg-white text-[#FF6600] text-lg font-bold hover:bg-orange-50 active:bg-orange-100"
                           >
                             +
                           </button>
@@ -205,7 +206,7 @@ export default function TransactionDetailClient({ transaction }: Props) {
                           value={editPrice}
                           onChange={(e) => setEditPrice(formatNumber(e.target.value))}
                           placeholder="Harga"
-                          className="flex-1 min-w-0 px-3 py-2 rounded-lg border-2 border-[#E10600] bg-white text-gray-900 text-sm focus:outline-none focus:border-[#E10600]"
+                          className="flex-1 min-w-0 px-3 py-2 rounded-lg border-2 border-[#FF6600] bg-white text-gray-900 text-sm focus:outline-none focus:border-[#FF6600]"
                         />
                       </div>
                       <div className="flex gap-2">
@@ -218,7 +219,7 @@ export default function TransactionDetailClient({ transaction }: Props) {
                         <button
                           onClick={() => handleSaveItem(item.id)}
                           disabled={savingItem}
-                          className="flex-1 py-2 rounded-lg bg-[#E10600] text-white text-sm font-medium disabled:opacity-50 hover:bg-[#B91C1C]"
+                          className="flex-1 py-2 rounded-lg bg-[#FF6600] text-white text-sm font-medium disabled:opacity-50 hover:bg-[#E65C00]"
                         >
                           {savingItem ? 'Menyimpan...' : 'Simpan'}
                         </button>
@@ -290,7 +291,7 @@ export default function TransactionDetailClient({ transaction }: Props) {
             <div className="mt-4 pt-4 border-t-2 border-gray-100">
               <div className="flex justify-between items-center">
                 <span className="text-lg font-medium text-gray-500">Total</span>
-                <span className="text-2xl font-bold text-[#E10600]">{formatCurrency(transaction.total)}</span>
+                <span className="text-2xl font-bold text-[#FF6600]">{formatCurrency(transaction.total)}</span>
               </div>
             </div>
           </div>
@@ -374,7 +375,7 @@ export default function TransactionDetailClient({ transaction }: Props) {
               </div>
               <div className="flex justify-between items-center">
                 <span className="text-gray-400">Sisa</span>
-                <span className={`font-bold text-xl ${transaction.remaining > 0 ? 'text-[#E10600]' : 'text-gray-400'}`}>
+                <span className={`font-bold text-xl ${transaction.remaining > 0 ? 'text-[#FF6600]' : 'text-gray-400'}`}>
                   {formatCurrency(transaction.remaining)}
                 </span>
               </div>
@@ -419,7 +420,7 @@ export default function TransactionDetailClient({ transaction }: Props) {
             </div>
             <h3 className="text-xl font-bold text-gray-900 text-center mb-2">Hapus Transaksi?</h3>
             <p className="text-gray-500 text-center mb-6">
-              Transaksi untuk <span className="font-semibold text-[#E10600]">{transaction.vehicle.plate_number}</span> akan dihapus permanen beserta semua item dan pembayaran.
+              Transaksi untuk <span className="font-semibold text-[#FF6600]">{transaction.vehicle.plate_number}</span> akan dihapus permanen beserta semua item dan pembayaran.
             </p>
             <div className="flex gap-3">
               <button

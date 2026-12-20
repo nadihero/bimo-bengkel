@@ -68,12 +68,12 @@ export default function PenjualanPage() {
     return (
       <div className="min-h-dvh bg-gray-50 flex flex-col">
         {/* Form Content */}
-        <main className="flex-1 overflow-y-auto px-4 pt-4 pb-24">
-          <div className="max-w-lg mx-auto">
+        <main className="flex-1 overflow-y-auto px-4 pt-4 pb-24 md:px-8">
+          <div className="max-w-lg md:max-w-6xl mx-auto">
             {/* Back button */}
             <button
               onClick={handleCancel}
-              className="flex items-center gap-2 text-gray-500 hover:text-[#E10600] transition-colors mb-4"
+              className="flex items-center gap-2 text-gray-500 hover:text-[#FF6600] transition-colors mb-4"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -90,11 +90,11 @@ export default function PenjualanPage() {
               />
             </div>
 
-            <form onSubmit={handleSubmit} className="space-y-4">
+            <form onSubmit={handleSubmit} className="space-y-4 md:grid md:grid-cols-2 md:items-start md:gap-6 md:space-y-0">
               <TransactionItemsEditor items={items} onChange={setItems} />
 
               {items.length > 0 && (
-                <>
+                <div className="space-y-4 md:sticky md:top-4">
                   <div className="bg-white rounded-2xl border border-gray-100 p-4">
                     <input
                       type="text"
@@ -108,14 +108,14 @@ export default function PenjualanPage() {
                   <div className="bg-white rounded-2xl border border-gray-100 p-4 space-y-3">
                     <div className="flex justify-between items-center">
                       <span className="text-gray-500">Total</span>
-                      <span className="text-2xl font-bold text-[#E10600]">
+                      <span className="text-2xl font-bold text-[#FF6600]">
                         {formatCurrency(total)}
                       </span>
                     </div>
                     <button
                       type="submit"
                       disabled={items.length === 0 || submitting}
-                      className="w-full bg-[#E10600] text-white py-3 rounded-xl font-medium text-lg disabled:opacity-50 flex items-center justify-center gap-2 hover:opacity-90"
+                      className="w-full bg-[#FF6600] text-white py-3 rounded-xl font-medium text-lg disabled:opacity-50 flex items-center justify-center gap-2 hover:opacity-90"
                     >
                       {submitting ? (
                         <svg className="w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24">
@@ -132,7 +132,7 @@ export default function PenjualanPage() {
                       )}
                     </button>
                   </div>
-                </>
+                </div>
               )}
             </form>
 
@@ -157,12 +157,12 @@ export default function PenjualanPage() {
   return (
     <div className="min-h-dvh bg-gray-50 flex flex-col">
       {/* History List */}
-      <main className="flex-1 overflow-y-auto px-4 pt-4 pb-24">
-        <div className="max-w-lg mx-auto">
+      <main className="flex-1 overflow-y-auto px-4 pt-4 pb-24 md:px-8">
+        <div className="max-w-lg md:max-w-6xl mx-auto">
           {/* Add button */}
           <button
             onClick={() => setShowForm(true)}
-            className="w-full mb-4 py-3 rounded-xl bg-[#E10600] text-white font-medium flex items-center justify-center gap-2 hover:opacity-90 transition-opacity"
+            className="w-full mb-4 py-3 rounded-xl bg-[#FF6600] text-white font-medium flex items-center justify-center gap-2 hover:opacity-90 transition-opacity"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
@@ -171,7 +171,7 @@ export default function PenjualanPage() {
           </button>
           {loading ? (
             <div className="text-center py-12">
-              <div className="w-10 h-10 mx-auto border-2 border-gray-200 border-t-[#E10600] rounded-full animate-spin" />
+              <div className="w-10 h-10 mx-auto border-2 border-gray-200 border-t-[#FF6600] rounded-full animate-spin" />
             </div>
           ) : transactions.length === 0 ? (
             <div className="text-center py-12">
@@ -183,13 +183,13 @@ export default function PenjualanPage() {
               <p className="text-gray-500">Belum ada transaksi penjualan</p>
               <button
                 onClick={() => setShowForm(true)}
-                className="mt-4 px-6 py-2 bg-[#E10600] text-white rounded-xl font-medium hover:opacity-90"
+                className="mt-4 px-6 py-2 bg-[#FF6600] text-white rounded-xl font-medium hover:opacity-90"
               >
                 Buat Transaksi Baru
               </button>
             </div>
           ) : (
-            <div className="space-y-3">
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
               {transactions.map((tx) => (
                 <Link
                   key={tx.id}
@@ -198,7 +198,7 @@ export default function PenjualanPage() {
                 >
                   <div className="flex items-start justify-between mb-3">
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-[#E10600] flex items-center justify-center text-white">
+                      <div className="w-10 h-10 rounded-xl bg-[#FF6600] flex items-center justify-center text-white">
                         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
                         </svg>
@@ -237,7 +237,7 @@ export default function PenjualanPage() {
                     {tx.status !== 'paid' && (
                       <div className="text-right">
                         <p className="text-sm text-gray-400">Sisa</p>
-                        <p className="text-lg font-bold text-[#E10600]">{formatCurrency(tx.total - tx.total_paid)}</p>
+                        <p className="text-lg font-bold text-[#FF6600]">{formatCurrency(tx.total - tx.total_paid)}</p>
                       </div>
                     )}
                   </div>

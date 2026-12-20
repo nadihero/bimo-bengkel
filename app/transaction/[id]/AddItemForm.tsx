@@ -110,7 +110,7 @@ export default function AddItemForm({ transactionId }: Props) {
     return (
       <button
         onClick={() => setIsOpen(true)}
-        className="w-full py-3 border-2 border-dashed border-gray-200 rounded-xl text-gray-400 hover:border-[#E10600] hover:text-[#E10600] transition-colors flex items-center justify-center gap-2"
+        className="w-full py-3 border-2 border-dashed border-gray-200 rounded-xl text-gray-400 hover:border-[#FF6600] hover:text-[#FF6600] transition-colors flex items-center justify-center gap-2"
       >
         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
@@ -128,8 +128,8 @@ export default function AddItemForm({ transactionId }: Props) {
           type="button"
           onClick={isListening ? stopListening : startListening}
           className={`w-full py-3 rounded-lg font-medium flex items-center justify-center gap-2 transition-all ${isListening
-            ? 'bg-[#E10600] text-white'
-            : 'bg-gray-100 text-gray-500 hover:bg-red-50 hover:text-[#E10600]'
+            ? 'bg-[#FF6600] text-white'
+            : 'bg-gray-100 text-gray-500 hover:bg-orange-50 hover:text-[#FF6600]'
             }`}
         >
           {isListening ? (
@@ -153,7 +153,7 @@ export default function AddItemForm({ transactionId }: Props) {
         placeholder="Deskripsi item"
         value={description}
         onChange={(e) => setDescription(e.target.value)}
-        className="w-full px-3 py-2 rounded-lg border-2 border-gray-200 bg-white text-gray-900 focus:outline-none focus:border-[#E10600]"
+        className="w-full px-3 py-2 rounded-lg border-2 border-gray-200 bg-white text-gray-900 focus:outline-none focus:border-[#FF6600]"
         autoFocus
       />
       <div className="flex gap-2">
@@ -163,7 +163,7 @@ export default function AddItemForm({ transactionId }: Props) {
           value={quantity}
           onChange={(e) => setQuantity(e.target.value)}
           min="1"
-          className="w-20 px-3 py-2 rounded-lg border-2 border-gray-200 bg-white text-gray-900 focus:outline-none focus:border-[#E10600]"
+          className="w-20 px-3 py-2 rounded-lg border-2 border-gray-200 bg-white text-gray-900 focus:outline-none focus:border-[#FF6600]"
         />
         <input
           type="text"
@@ -171,20 +171,20 @@ export default function AddItemForm({ transactionId }: Props) {
           placeholder="Harga"
           value={price}
           onChange={(e) => setPrice(formatNumber(e.target.value))}
-          className="flex-1 px-3 py-2 rounded-lg border-2 border-gray-200 bg-white text-gray-900 focus:outline-none focus:border-[#E10600]"
+          className="flex-1 px-3 py-2 rounded-lg border-2 border-gray-200 bg-white text-gray-900 focus:outline-none focus:border-[#FF6600]"
         />
       </div>
       <div className="flex gap-2">
         <button
           onClick={handleSubmit}
           disabled={loading || !description.trim() || !price}
-          className="flex-1 px-4 py-2 bg-[#E10600] text-white rounded-lg font-medium disabled:opacity-50"
+          className="flex-1 px-4 py-2 bg-[#FF6600] text-white rounded-lg font-medium disabled:opacity-50"
         >
           {loading ? 'Menyimpan...' : 'Simpan'}
         </button>
         <button
           onClick={handleCancel}
-          className="px-4 py-2 text-gray-500 hover:text-[#E10600]"
+          className="px-4 py-2 text-gray-500 hover:text-[#FF6600]"
         >
           Batal
         </button>
