@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gibran-motor-v2';
+const CACHE_NAME = 'gibran-motor-v3';
 const urlsToCache = [
   '/',
   '/history',

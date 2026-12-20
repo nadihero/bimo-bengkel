@@ -1,11 +1,11 @@
 {
   "name": "G2 Motor",
   "short_name": "G2 Motor",
-  "description": "G2 Service & Remap",
+  "description": "G2 - Service & Remap",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ff6600",
-  "theme_color": "#ff6600",
+  "background_color": "#ffffff",
+  "theme_color": "#FF6600",
   "orientation": "portrait",
   "icons": [
     {
@@ -18,12 +18,6 @@
       "src": "/icons/g2-512.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "/icons/g2.ico",
-      "sizes": "any",
-      "type": "image/x-icon",
       "purpose": "any"
     }
   ]

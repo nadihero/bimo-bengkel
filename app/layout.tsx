@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import PwaInstallPrompt from "@/components/PwaInstallPrompt";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -45,12 +44,6 @@ export default function RootLayout({
                   document.documentElement.classList.remove('light');
                 }
               })();
-
-              window.addEventListener('beforeinstallprompt', function(event) {
-                event.preventDefault();
-                window.__g2PwaInstallPrompt = event;
-                window.dispatchEvent(new Event('g2-pwa-install-prompt'));
-              });
               
               // Register Service Worker
               if ('serviceWorker' in navigator) {
@@ -67,7 +60,6 @@ export default function RootLayout({
         />
       </head>
       <body className="antialiased">
-        <PwaInstallPrompt />
         <main className="min-h-dvh pb-safe">{children}</main>
       </body>
     </html>
